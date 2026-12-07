@@ -17,10 +17,10 @@ fi
 START_TIME=`date '+%s'`
 echo -n "Waiting for rawrepo-record-service $3 to be ready ";
 
-echo "curl -m 5 http://${HOST}:${PORT}/api/howru 2>/dev/null"
+echo "curl -m 5 http://${HOST}:${PORT}/health/ready 2>/dev/null"
 for i in $(seq 1 ${TIMEOUT}) ; do
-    RES=$(curl -m 5 http://${HOST}:${PORT}/api/howru 2>/dev/null)
-    if [ "$RES" == "{\"status\":200}" ] ; then
+    RES=$(curl -m 5 http://${HOST}:${PORT}/health/ready 2>/dev/null)
+    if [ "$RES" == "{\"status\":\"UP\",\"checks\":[]}" ] ; then
         echo " Done Waiting -$RES- (" $(( `date '+%s'` - START_TIME)) ")";
         exit 0
     fi

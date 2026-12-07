@@ -5,7 +5,7 @@ export PROJECT_ROOT=$(dirname $(dirname $(realpath ${0})))
 
 DOCKER_COMPOSE_CMD="$(command -v docker-compose > /dev/null && echo docker-compose || echo docker compose)"
 RAWREPO_VERSION=1.16-snapshot
-RAWREPO_DIT_TAG=DIT-5165
+RAWREPO_DIT_TAG=DIT-5382
 RAWREPO_RECORD_SERVICE_VERSION=DIT-349
 HOLDINGS_ITEMS_VERSION=1.3-snapshot
 UPDATE_FACADE_TAG=master-34
@@ -77,7 +77,7 @@ ${DOCKER_COMPOSE_CMD} down
 ${DOCKER_COMPOSE_CMD} ps
 echo "docker ps : $?"
 
-docker rmi -f docker-metascrum.artifacts.dbccloud.dk/rawrepo-postgres-${RAWREPO_VERSION}:${USER}
+docker rmi -f docker-metascrum.artifacts.dbccloud.dk/rawrepo-postgres:${USER}
 docker rmi -f docker-metascrum.artifacts.dbccloud.dk/update-postgres:${USER}
 docker rmi -f docker-metascrum.artifacts.dbccloud.dk/update-service:${USER}
 docker rmi -f docker-metascrum.artifacts.dbccloud.dk/opencat-business-service:${USER}
