@@ -11,6 +11,7 @@ if [[ $# -ge 3 ]] ; then
 else
     echo "Must be called with three parameters <host> <port> <timeout> [label]:"
     echo "f.ex.: $0 localhost 8080 60 [label]"
+    echo "Current call : host $HOST port $PORT timeout $TIMEOUT"
     exit 1
 fi
 

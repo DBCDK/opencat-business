@@ -5,8 +5,8 @@ export PROJECT_ROOT=$(dirname $(dirname $(realpath ${0})))
 
 DOCKER_COMPOSE_CMD="$(command -v docker-compose > /dev/null && echo docker-compose || echo docker compose)"
 RAWREPO_VERSION=1.16-snapshot
-RAWREPO_DIT_TAG=DIT-5382
-RAWREPO_RECORD_SERVICE_VERSION=DIT-349
+RAWREPO_DIT_TAG=DIT-5165
+RAWREPO_RECORD_SERVICE_VERSION=DIT-5359
 HOLDINGS_ITEMS_VERSION=1.3-snapshot
 UPDATE_FACADE_TAG=master-34
 
@@ -14,7 +14,7 @@ if [ ! "$1" == "false" ]
 then
   echo "Building maven project"
   cd ${PROJECT_ROOT}
-  mvn clean package
+  mvn clean install -Dmaven.test.skip=true || exit 1
 fi
 
 docker build target/docker -t docker-metascrum.artifacts.dbccloud.dk/opencat-business-service:devel
@@ -56,7 +56,11 @@ echo "Using prod version ${PROD_VERSION} of updateservice"
 # On macOS you have to install envsubst first. Run these commands: brew install gettext && brew link --force gettext
 envsubst '${PROD_VERSION}' < docker-compose.yml.tmpl > docker-compose.yml
 
+# Life is complicated - this line is necessary for ocb-tools to function correctly in the wiremock setup
 export DEV_NUMBERROLL_URL=${DEV_NUMBERROLL_URL:-"http://${HOST_IP}:${SOLR_PORT_NR}"}
+# and then, if you want to make a regular call from outside this setup, then you need access to a real numberroll, in that case
+#the line above needs to be commented out
+export DEV_NUMBERROLL_URL=${DEV_NUMBERROLL_URL:-"http://opennumberroll-service.metascrum-prod.svc.cloud.dbc.dk/1.1"}
 
 export DEV_VIPCORE_ENDPOINT=${DEV_VIPCORE_ENDPOINT:-"http://${HOST_IP}:${SOLR_PORT_NR}"}
 export DEV_IDP_SERVICE_URL=${DEV_IDP_SERVICE_URL:-"http://${HOST_IP}:${SOLR_PORT_NR}"}

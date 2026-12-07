@@ -1,0 +1,118 @@
+[
+  {
+    "name": "870971-create-ANM-udfor-record",
+    "description": "Testcase to verify creation of a 870971 review of an exhibition/theatre performance without field 014 and with fields 600 (incl. *k), 610 and 631 is possible",
+    "request": {
+      "authentication": {
+        "group": "010100",
+        "user": "netpunkt",
+        "password": "20Koster"
+      },
+      "templateName": "dbcartanm",
+      "record": "request.marc"
+    },
+    "setup": {
+      "rawrepo": [
+        {
+          "record": "hostpub-doc-970.marc",
+          "type": "MARCXCHANGE",
+          "deleted": false,
+          "enqueued": false,
+          "enrichments": [ "hostpub-doc-970-enrichment.marc" ]
+        },
+        {
+          "record": "hostpub-doc-970-enrichment.marc",
+          "type": "ENRICHMENT",
+          "deleted": false,
+          "enqueued": false
+        },
+        {
+          "record": "rawrepo-48351727-870979.marc",
+          "type": "AUTHORITY",
+          "deleted": false,
+          "children": [],
+          "enrichments": [ "rawrepo-48351727-191919.marc" ]
+        },
+        {
+          "record": "rawrepo-48351727-191919.marc",
+          "type": "ENRICHMENT",
+          "deleted": false
+        },
+        {
+          "record": "rawrepo-68254590-870979.marc",
+          "type": "AUTHORITY",
+          "deleted": false,
+          "children": [],
+          "enrichments": [ "rawrepo-68254590-191919.marc" ]
+        },
+        {
+          "record": "rawrepo-68254590-191919.marc",
+          "type": "ENRICHMENT",
+          "deleted": false
+        }
+      ]
+    },
+    "expected": {
+      "validation": {},
+      "update": {
+        "errors": [],
+        "rawrepo": [
+          {
+            "record": "hostpub-doc-970.marc",
+            "type": "MARCXCHANGE",
+            "deleted": false,
+            "enqueued": false,
+            "enrichments": [ "hostpub-doc-970-enrichment.marc" ]
+          },
+          {
+            "record": "hostpub-doc-970-enrichment.marc",
+            "type": "ENRICHMENT",
+            "deleted": false,
+            "enqueued": false
+          },
+          {
+            "record": "rawrepo-48351727-870979.marc",
+            "type": "AUTHORITY",
+            "deleted": false,
+            "enqueued": false,
+            "enrichments": [ "rawrepo-48351727-191919.marc" ],
+            "children": [ "rawrepo-common.marc" ]
+          },
+          {
+            "record": "rawrepo-48351727-191919.marc",
+            "type": "ENRICHMENT",
+            "deleted": false,
+            "enqueued": false
+          },
+          {
+            "record": "rawrepo-68254590-870979.marc",
+            "type": "AUTHORITY",
+            "deleted": false,
+            "enqueued": false,
+            "enrichments": [ "rawrepo-68254590-191919.marc" ],
+            "children": [ "rawrepo-common.marc" ]
+          },
+          {
+            "record": "rawrepo-68254590-191919.marc",
+            "type": "ENRICHMENT",
+            "deleted": false,
+            "enqueued": false
+          },
+          {
+            "record": "rawrepo-common.marc",
+            "type": "ARTICLE",
+            "deleted": false,
+            "enqueued": true,
+            "enrichments": [ "rawrepo-enrichment.marc" ]
+          },
+          {
+            "record": "rawrepo-enrichment.marc",
+            "type": "ENRICHMENT",
+            "deleted": false,
+            "enqueued": true
+          }
+        ]
+      }
+    }
+  }
+]
